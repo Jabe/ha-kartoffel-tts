@@ -28,9 +28,11 @@ class KartoffelEngine:
         source = str(model_dir / "src")
         if source not in sys.path:
             sys.path.insert(0, source)
-        from tiny_voca import text as frontend  # liegt dem Modell bei
+        import dizione  # beides liegt dem Modell bei
+        from tiny_voca import text as frontend
 
         frontend.set_frontend("own")
+        dizione.default().add_overrides(Path(__file__).with_name("aussprache.txt"))
         self._frontend = frontend
         self.voices = json.loads((model_dir / "config.json").read_text(encoding="utf-8"))["speakers"]
 

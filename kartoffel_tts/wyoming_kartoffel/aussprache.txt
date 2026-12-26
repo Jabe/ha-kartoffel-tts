@@ -1,0 +1,18 @@
+# Eigene Aussprachen, haben Vorrang vor dem Wörterbuch des Modells.
+# Format: Wort, Tabulator, Laute mit Leerzeichen getrennt.
+# Zusammensetzungen wie "Rollladensteuerung" übernehmen den Eintrag.
+
+# Das Wörterbuch zieht die beiden L zusammen, das klingt wie "Roll-Äden".
+rollladen	ʁ ˈɔ l l ˌaː d ə n
+rollladens	ʁ ˈɔ l l ˌaː d ə n s
+rollläden	ʁ ˈɔ l l ˌɛː d ə n
+# Alte Schreibweise
+rolladen	ʁ ˈɔ l l ˌaː d ə n
+rolladens	ʁ ˈɔ l l ˌaː d ə n s
+rolläden	ʁ ˈɔ l l ˌɛː d ə n
+
+# Im Wörterbuch ohne Betonung bzw. auf der zweiten Silbe betont
+rollo	ʁ ˈɔ l o
+rollos	ʁ ˈɔ l o s
+# Sonst "Rollos-Teuerung"
+rollosteuerung	ʁ ˈɔ l o ʃ t ˌɔɪ ə ʁ ʊ ŋ

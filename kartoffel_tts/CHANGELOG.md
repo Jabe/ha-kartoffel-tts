@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Aussprache korrigiert: „Rollladen“ und „Rollläden“ (auch in Zusammensetzungen und in der alten Schreibweise mit zwei L) sowie „Rollo“, „Rollos“ und „Rollosteuerung“.
+
 ## 1.0.3
 
 - Add-on-Optionen: Die empfohlenen Stimmen stehen oben in der Liste, und der Hilfetext erklärt, wann die Option „Stimme“ gilt.

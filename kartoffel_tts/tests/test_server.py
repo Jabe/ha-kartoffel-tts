@@ -115,3 +115,14 @@ def test_long_sentence_stays_within_model_limit(engine, speed, monkeypatch):
     engine.synthesize("Die Heizung läuft und das Fenster ist offen, " * 20, "f05", "sad", speed=speed)
     assert len(lengths) > 1
     assert max(lengths) <= 3000
+
+
+@pytest.mark.parametrize("word", ["Rollladen", "Rollläden", "Rolläden", "Rollladensteuerung", "Küchenrollladen"])
+def test_custom_pronunciation(engine, word):
+    assert " ʁ ɔ l l " in f" {' '.join(engine._frontend.phonemize(word).symbols)} "
+
+
+@pytest.mark.parametrize("word", ["Rollo", "Rollos"])
+def test_rollo_is_stressed_on_first_syllable(engine, word):
+    tokens = engine._frontend.phonemize(word)
+    assert [s for s, level in zip(tokens.symbols, tokens.stress) if level] == ["ɔ"]
