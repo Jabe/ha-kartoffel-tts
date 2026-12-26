@@ -10,6 +10,19 @@ Lokale deutsche Sprachausgabe mit [Kartoffel-TinyVoca-Nano](https://huggingface.
 
 Wird nichts gefunden: In den Netzwerkeinstellungen des Add-ons Port 10200 freigeben und die Integration „Wyoming Protocol“ mit der IP-Adresse von Home Assistant und diesem Port von Hand anlegen.
 
+## Empfohlene Stimmen
+
+Diese Stimmen stellt der Modellautor auf seiner Seite vor. In Home Assistant stehen sie oben in der Auswahl:
+
+| Stimme | Charakter |
+|---|---|
+| `m10` | männlich, tief (Standard) |
+| `f01` | weiblich, klar |
+| `m22` | männlich, locker |
+| `f29` | weiblich, warm, für Geschichten |
+| `m07` | männlich, Erzähler |
+| `s01` | Nachrichten |
+
 ## Stimme und Emotion je Ansage
 
 Die Emotion wird über die Option `speaker` gewählt. Sie wirkt nur zusammen mit `voice`:

@@ -32,10 +32,23 @@ _VOICE_KIND_OVERRIDES = {
     **dict.fromkeys(("m02", "m06", "m11", "m25", "m27"), "Weiblich"),
     "f11": "Männlich",
 }
+# Vom Modellautor vorgestellte Stimmen. Home Assistant sortiert nach Bezeichnung
+# und wählt oft die erste vor; die Nummer hält m10 deshalb ganz oben.
+_RECOMMENDED = {
+    "m10": "tief",
+    "f01": "klar",
+    "m22": "locker",
+    "f29": "warm, Geschichten",
+    "m07": "Erzähler",
+    "s01": "Nachrichten",
+}
 
 
 def describe_voice(voice):
     kind = _VOICE_KIND_OVERRIDES.get(voice) or _VOICE_KINDS.get(voice[0], "Stimme")
+    if voice in _RECOMMENDED:
+        rank = list(_RECOMMENDED).index(voice) + 1
+        return f"Empfohlen {rank}: {kind} {voice} ({_RECOMMENDED[voice]})"
     return f"{kind} {voice}"
 
 

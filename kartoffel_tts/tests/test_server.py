@@ -61,10 +61,13 @@ def test_info(engine):
     assert len(program.voices) == 74
     assert program.supports_synthesize_streaming
     described = {v.name: v.description for v in program.voices}
-    for name in ("m02", "m06", "m11", "m25", "m27", "f01"):
+    for name in ("m02", "m06", "m11", "m25", "m27", "f02"):
         assert described[name] == f"Weiblich {name}"
     for name in ("m03", "m04", "f11"):
         assert described[name] == f"Männlich {name}"
+    # Home Assistant sortiert nach Bezeichnung
+    assert sorted(described, key=described.get)[:6] == ["m10", "f01", "m22", "f29", "m07", "s01"]
+    assert described["m10"] == "Empfohlen 1: Männlich m10 (tief)"
     assert [s.name for s in program.voices[0].speakers] == ["neutral", "angry", "happy", "sad"]
 
 
