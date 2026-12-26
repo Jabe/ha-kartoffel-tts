@@ -60,6 +60,11 @@ def test_info(engine):
     program = Info.from_event(talk(engine, [Describe()], Info)[-1]).tts[0]
     assert len(program.voices) == 74
     assert program.supports_synthesize_streaming
+    described = {v.name: v.description for v in program.voices}
+    for name in ("m02", "m06", "m11", "m25", "m27", "f01"):
+        assert described[name] == f"Weiblich {name}"
+    for name in ("m03", "m04", "f11"):
+        assert described[name] == f"Männlich {name}"
     assert [s.name for s in program.voices[0].speakers] == ["neutral", "angry", "happy", "sad"]
 
 

@@ -2,7 +2,7 @@
 configuration:
   voice:
     name: Stimme
-    description: Standardstimme. f = weiblich, m = männlich, s = Studio/Erzähler.
+    description: "Standardstimme. f = weiblich, m = männlich, s = Studio/Erzähler. Ausnahmen: m02, m06, m11, m25 und m27 klingen weiblich, f11 männlich."
   emotion:
     name: Emotion
     description: "Standardemotion: neutral, angry (wütend), happy (fröhlich) oder sad (traurig)."

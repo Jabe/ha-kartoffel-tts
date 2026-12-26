@@ -2,7 +2,7 @@
 configuration:
   voice:
     name: Voice
-    description: Default voice. f = female, m = male, s = studio/narrator.
+    description: "Default voice. f = female, m = male, s = studio/narrator. Exceptions: m02, m06, m11, m25 and m27 sound female, f11 sounds male."
   emotion:
     name: Emotion
     description: Default emotion.

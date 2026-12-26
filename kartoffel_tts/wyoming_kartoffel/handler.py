@@ -27,6 +27,16 @@ _LOGGER = logging.getLogger(__name__)
 _FORMAT = {"rate": SAMPLE_RATE, "width": 2, "channels": 1}
 _CHUNK_BYTES = 4096
 _VOICE_KINDS = {"f": "Weiblich", "m": "Männlich", "s": "Studio"}
+# Nach Gehör anders eingeordnet, als der Name aus dem Modell vermuten lässt.
+_VOICE_KIND_OVERRIDES = {
+    **dict.fromkeys(("m02", "m06", "m11", "m25", "m27"), "Weiblich"),
+    "f11": "Männlich",
+}
+
+
+def describe_voice(voice):
+    kind = _VOICE_KIND_OVERRIDES.get(voice) or _VOICE_KINDS.get(voice[0], "Stimme")
+    return f"{kind} {voice}"
 
 
 @dataclass(frozen=True)
@@ -53,7 +63,7 @@ def build_info(voices):
         voices=[
             TtsVoice(
                 name=voice,
-                description=f"{_VOICE_KINDS.get(voice[0], 'Stimme')} {voice}",
+                description=describe_voice(voice),
                 attribution=attribution,
                 installed=True,
                 version=None,
