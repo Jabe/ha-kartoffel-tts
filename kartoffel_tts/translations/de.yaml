@@ -1,0 +1,22 @@
+---
+configuration:
+  voice:
+    name: Stimme
+    description: Standardstimme. f = weiblich, m = männlich, s = Studio/Erzähler.
+  emotion:
+    name: Emotion
+    description: "Standardemotion: neutral, angry (wütend), happy (fröhlich) oder sad (traurig)."
+  emotion_strength:
+    name: Stärke der Emotion
+    description: 1.0 ist normal. Darüber entfernt sich die Stimme vom Original.
+  speed:
+    name: Sprechtempo
+    description: 1.0 ist normal, höhere Werte sprechen schneller.
+  sentence_silence:
+    name: Pause zwischen Sätzen
+    description: Zusätzliche Pause in Sekunden.
+  debug_logging:
+    name: Ausführliches Protokoll
+    description: Schreibt jeden gesprochenen Satz mit Rechenzeit ins Protokoll.
+network:
+  10200/tcp: Wyoming-Protokoll (nur für Zugriff von außerhalb nötig)

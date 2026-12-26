@@ -1,0 +1,19 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# Startet den Wyoming-Server mit den Einstellungen aus der Add-on-Konfiguration.
+flags=()
+if bashio::config.true 'debug_logging'; then
+    flags+=('--debug')
+fi
+
+cd /opt/kartoffel || exit 1
+exec /opt/venv/bin/python -m wyoming_kartoffel \
+    --uri 'tcp://0.0.0.0:10200' \
+    --model-dir /opt/kartoffel/model \
+    --voice "$(bashio::config 'voice')" \
+    --emotion "$(bashio::config 'emotion')" \
+    --emotion-strength "$(bashio::config 'emotion_strength')" \
+    --speed "$(bashio::config 'speed')" \
+    --sentence-silence "$(bashio::config 'sentence_silence')" \
+    "${flags[@]}"

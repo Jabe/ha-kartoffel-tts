@@ -1,0 +1,22 @@
+---
+configuration:
+  voice:
+    name: Voice
+    description: Default voice. f = female, m = male, s = studio/narrator.
+  emotion:
+    name: Emotion
+    description: Default emotion.
+  emotion_strength:
+    name: Emotion strength
+    description: 1.0 is normal. Higher values drift away from the original voice.
+  speed:
+    name: Speed
+    description: 1.0 is normal, higher is faster.
+  sentence_silence:
+    name: Pause between sentences
+    description: Additional pause in seconds.
+  debug_logging:
+    name: Debug logging
+    description: Logs every spoken sentence with its processing time.
+network:
+  10200/tcp: Wyoming protocol (only needed for access from outside)

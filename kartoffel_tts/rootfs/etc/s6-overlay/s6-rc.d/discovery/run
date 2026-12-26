@@ -1,0 +1,16 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# Meldet den Server bei Home Assistant an, sobald er antwortet.
+cd /opt/kartoffel || exit 1
+for _ in {1..120}; do
+    /opt/venv/bin/python -m wyoming_kartoffel.health_check && break
+    sleep 1
+done
+
+config=$(bashio::var.json uri "tcp://$(hostname):10200")
+if bashio::discovery "wyoming" "${config}" > /dev/null; then
+    bashio::log.info "Bei Home Assistant angemeldet."
+else
+    bashio::log.error "Anmeldung bei Home Assistant fehlgeschlagen!"
+fi
