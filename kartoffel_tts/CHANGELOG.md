@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Add-on-Optionen: Die empfohlenen Stimmen stehen oben in der Liste, und der Hilfetext erklärt, wann die Option „Stimme“ gilt.
+
 ## 1.0.2
 
 - Die sechs vom Modellautor vorgestellten Stimmen stehen als „Empfohlen“ oben in der Auswahl, `m10` zuerst.

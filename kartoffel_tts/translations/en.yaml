@@ -2,7 +2,7 @@
 configuration:
   voice:
     name: Voice
-    description: "Default voice. f = female, m = male, s = studio/narrator. Exceptions: m02, m06, m11, m25 and m27 sound female, f11 sounds male."
+    description: "Only used when no voice is sent along, for example for announcements from automations. The voice of your voice assistant is set in the assistant itself. Recommended: m10 (male, deep), f01 (female, clear), m22 (male, casual), f29 (female, warm), m07 (male, narrator), s01 (news)."
   emotion:
     name: Emotion
     description: Default emotion.

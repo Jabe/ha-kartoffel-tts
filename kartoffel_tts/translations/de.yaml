@@ -2,7 +2,7 @@
 configuration:
   voice:
     name: Stimme
-    description: "Standardstimme. f = weiblich, m = männlich, s = Studio/Erzähler. Ausnahmen: m02, m06, m11, m25 und m27 klingen weiblich, f11 männlich."
+    description: "Gilt nur, wenn keine Stimme mitgeschickt wird, etwa bei Ansagen aus Automationen. Die Stimme des Sprachassistenten stellst du dort ein. Empfohlen: m10 (männlich, tief), f01 (weiblich, klar), m22 (männlich, locker), f29 (weiblich, warm), m07 (männlich, Erzähler), s01 (Nachrichten)."
   emotion:
     name: Emotion
     description: "Standardemotion: neutral, angry (wütend), happy (fröhlich) oder sad (traurig)."
