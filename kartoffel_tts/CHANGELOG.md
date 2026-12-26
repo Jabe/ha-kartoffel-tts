@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- Das Add-on hat ein Icon: eine sprechende Kartoffel mit Trachtenhut.
+
 ## 1.0.4
 
 - Aussprache korrigiert: „Rollladen“ und „Rollläden“ (auch in Zusammensetzungen und in der alten Schreibweise mit zwei L) sowie „Rollo“, „Rollos“ und „Rollosteuerung“.
