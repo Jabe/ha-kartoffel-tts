@@ -41,6 +41,18 @@ data:
 
 Ohne diese Angaben gelten die Werte aus der Add-on-Konfiguration.
 
+## Geschwindigkeit
+
+Gemessen auf einem Raspberry Pi 5 (8 GB, offizielles Gehäuse, einige leichte Add-ons nebenher) mit Version 1.0.6, Stimme `m10` und zehn Ansagen aus dem Alltag:
+
+| | Rechenzeit | Tempo gegenüber Echtzeit |
+|---|---|---|
+| Typischer Satz (Median) | 0,44 s | 8,8-fach |
+| Schnellster Satz | 0,23 s für 2,1 s Sprache | 9,0-fach |
+| Langsamster Satz | 1,19 s für 5,4 s Sprache | 4,5-fach |
+
+Jeder Satz wird abgespielt, sobald er fertig ist. Bei längeren Texten zählt für die Wartezeit deshalb nur der erste Satz. Eigene Werte zeigt das Protokoll, wenn **Ausführliches Protokoll** eingeschaltet ist.
+
 ## Lizenz
 
 Modell und Stimmen: Sebastian Bodza, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Die mitgelieferte Aussprache-Komponente `dizione` steht laut Modellseite unter Apache-2.0. Beides wird beim Bauen des Images in einer festgelegten Version geladen und per Prüfsumme kontrolliert.
