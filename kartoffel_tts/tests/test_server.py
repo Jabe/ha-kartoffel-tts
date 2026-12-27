@@ -16,6 +16,7 @@ from wyoming.tts import (
 
 from wyoming_kartoffel.engine import KartoffelEngine
 from wyoming_kartoffel.handler import Defaults, KartoffelHandler, build_info
+from wyoming_kartoffel.textprep import prepare
 
 PORT = 10299
 
@@ -126,3 +127,17 @@ def test_custom_pronunciation(engine, word):
 def test_rollo_is_stressed_on_first_syllable(engine, word):
     tokens = engine._frontend.phonemize(word)
     assert [s for s, level in zip(tokens.symbols, tokens.stress) if level] == ["ɔ"]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Home Assistant", "h oː m <sp> ə s ɪ s t ə n t"),
+    ("HomeAssistant", "h oː m ə s ɪ s t ə n t"),
+    ("Assistent", "a s ɪ s t ɛ n t"),
+    ("HomeKit", "h oː m k ɪ t"),
+    ("Zigbee-Netzwerk", "z ɪ k b iː <sp> n ɛ ts v ɛ ʁ k"),
+    ("Zigbee2MQTT", "z ɪ k b iː <sp> t uː <sp> ɛ m k uː t eː t eː"),
+    ("Shelly", "ʃ ɛ l i"),
+])
+def test_smart_home_names(engine, text, expected):
+    symbols = engine._frontend.phonemize(prepare(text)).symbols
+    assert " ".join(symbols[1:-1]) == expected

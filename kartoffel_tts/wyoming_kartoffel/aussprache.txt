@@ -16,3 +16,10 @@ rollo	ʁ ˈɔ l o
 rollos	ʁ ˈɔ l o s
 # Sonst "Rollos-Teuerung"
 rollosteuerung	ʁ ˈɔ l o ʃ t ˌɔɪ ə ʁ ʊ ŋ
+
+# Smart-Home-Namen, englisch gesprochen
+home	h ˈoː m
+assistant	ə s ˈɪ s t ə n t
+homekit	h ˈoː m k ɪ t
+zigbee	z ˈɪ k b iː
+shelly	ʃ ˈɛ l i

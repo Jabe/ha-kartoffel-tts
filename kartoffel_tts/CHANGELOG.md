@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+- Aussprache korrigiert: „Home Assistant“ (auch „Smart Home“), „HomeKit“, „Zigbee“ und „Shelly“.
+- Bei „Zigbee2MQTT“ wird die „2“ nicht mehr verschluckt.
+
 ## 1.0.5
 
 - Das Add-on hat ein Icon: eine sprechende Kartoffel mit Trachtenhut.

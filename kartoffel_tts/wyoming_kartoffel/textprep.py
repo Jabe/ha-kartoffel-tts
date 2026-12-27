@@ -89,6 +89,9 @@ def prepare(text):
     text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", text)  # Markdown-Links
     text = text.translate(_CHARS)
 
+    # Die "2" steht für das englische "to" und ginge sonst verloren
+    text = re.sub(r"\bZigbee\s?2\s?MQTT\b", "Zigbee tu MQTT", text, flags=re.IGNORECASE)
+
     # Datum und Uhrzeit
     text = re.sub(r"(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])", _iso_date, text)
     text = re.sub(

@@ -20,6 +20,7 @@ def spoken():
     ("Es sind 20.5.", "Es sind zwanzig Komma fünf."),
     ("bis zum 20.5.", "bis zum zwanzigsten Mai"),
     ("−4 °C", "minus vier Grad Celsius"),
+    ("zigbee2mqtt läuft", "Zigbee tu MQTT läuft"),
     ("5-7 °C", "fünf bis sieben Grad Celsius"),
     ("8-10 Uhr", "acht bis zehn Uhr"),
     ("8:00-10:30 Uhr", "acht Uhr bis zehn Uhr dreißig"),
