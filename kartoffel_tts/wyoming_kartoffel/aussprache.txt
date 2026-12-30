@@ -23,3 +23,88 @@ assistant	ə s ˈɪ s t ə n t
 homekit	h ˈoː m k ɪ t
 zigbee	z ˈɪ k b iː
 shelly	ʃ ˈɛ l i
+
+# Begriffe aus Home Assistant
+area	ˈɛː ʁ i a
+areas	ˈɛː ʁ i a s
+device	d i v ˈaɪ s
+devices	d i v ˈaɪ s ə s
+entity	ˈɛ n t i t i
+entities	ˈɛ n t i t i s
+service	z ˈøː ɐ v ɪ s
+services	z ˈøː ɐ v ɪ s ə s
+action	ˈɛ k ʃ ə n
+actions	ˈɛ k ʃ ə n s
+condition	k ɔ n d ˈɪ ʃ ə n
+conditions	k ɔ n d ˈɪ ʃ ə n s
+automations	ɔ t o m ˈeː ʃ ə n s
+scenes	s ˈiː n s
+state	s t ˈeː t
+states	s t ˈeː ts
+badge	b ˈɛ dʒ
+badges	b ˈɛ dʒ ə s
+lovelace	l ˈa v l eː s
+theme	s ˈiː m
+themes	s ˈiː m s
+section	z ˈɛ k ʃ ə n
+add-ons	ˈɛ d ɔ n s
+addon	ˈɛ d ɔ n
+addons	ˈɛ d ɔ n s
+supervisor	s ˈuː p ɐ v ˌaɪ z ɐ
+restart	ʁ ˈiː s t ˌa ʁ t
+reboot	ʁ ˈiː b uː t
+reset	ʁ ˈiː s ɛ t
+setup	s ˈɛ t a p
+default	d i f ˈɔ l t
+log	l ˈɔ k
+input	ˈɪ n p ʊ t
+toggle	t ˈɔ ɡ ə l
+snapshot	s n ˈɛ p ʃ ɔ t
+notification	n oː t i f i k ˈeː ʃ ə n
+notifications	n oː t i f i k ˈeː ʃ ə n s
+companion	k ɔ m p ˈɛ n j ə n
+climate	k l ˈaɪ m ə t
+vacuum	v ˈɛ k j u m
+presence	p ʁ ˈɛ z ə n s
+motion	m ˈoː ʃ ə n
+occupancy	ˈɔ k j u p ə n s i
+geofencing	ɡ ˈeː o f ˌɛ n s ɪ ŋ
+away	ə w ˈeː
+energy	ˈɛ n ɐ dʒ i
+plug	p l ˈa k
+plugs	p l ˈa k s
+marketplace	m ˈa ʁ k ə t p l ˌeː s
+marketplaces	m ˈa ʁ k ə t p l ˌeː s ə s
+custom	k ˈa s t ə m
+plugin	p l ˈa ɡ ɪ n
+plugins	p l ˈa ɡ ɪ n s
+repositories	ʁ e p ˈoː z i t o ʁ i s
+
+# Sprachassistent
+assist	ə s ˈɪ s t
+# Sonst "Assist-Enz-System"
+assistenzsystem	a s ɪ s t ˈɛ n ts z ʏ s t ˌeː m
+assistenzsysteme	a s ɪ s t ˈɛ n ts z ʏ s t ˌeː m ə
+wake	w ˈeː k
+wakeword	w ˈeː k v ˌœ ʁ t
+satellite	s ˈɛ t ə l aɪ t
+intent	ˈɪ n t ɛ n t
+intents	ˈɪ n t ɛ n ts
+conversation	k ɔ n v ɐ z ˈeː ʃ ə n
+nabu	n ˈaː b u
+
+# Technik und Marken
+yaml	j ˈa m ə l
+matter	m ˈɛ t ɐ
+hue	h j ˈuː
+zwave	z ˈiː w eː f
+wi-fi	v ˈaɪ f aɪ
+esphome	ˈeː ɛ s p ˌeː h oː m
+chromecast	k ʁ ˈoː m k aː s t
+reolink	ʁ ˈiː o l ɪ ŋ k
+ikea	i k ˈeː a
+wallbox	w ˈɔ l b ˌɔ k s
+# Im Wörterbuch ganz ohne Betonung
+balkonkraftwerk	b a l k ˈoː n k ʁ ˌa f t v ɛ ʁ k
+balkonkraftwerke	b a l k ˈoː n k ʁ ˌa f t v ɛ ʁ k ə
+raspberry	ʁ ˈaː s b ə ʁ i

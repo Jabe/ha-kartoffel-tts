@@ -92,6 +92,9 @@ def prepare(text):
     # Die "2" steht für das englische "to" und ginge sonst verloren
     text = re.sub(r"\bZigbee\s?2\s?MQTT\b", "Zigbee tu MQTT", text, flags=re.IGNORECASE)
 
+    # Zusammen, damit "Z" nicht als deutscher Buchstabe gelesen wird
+    text = re.sub(r"\bZ-Wave\b", "Zwave", text, flags=re.IGNORECASE)
+
     # Datum und Uhrzeit
     text = re.sub(r"(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])", _iso_date, text)
     text = re.sub(

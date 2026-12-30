@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7
+
+- Aussprache vieler Begriffe aus Home Assistant korrigiert, zum Beispiel „Area“, „Device“, „Entity“, „State“, „Setup“, „Restart“, „Add-ons“, „Plugin“, „Marketplace“ und „Wake Word“.
+- Ebenso Technik und Marken: „Matter“, „Hue“, „Z-Wave“, „ESPHome“, „YAML“ („Jammel“), „Wi-Fi“, „Nabu Casa“ und „Balkonkraftwerk“.
+- „Service“ und „Matter“ werden jetzt immer englisch gesprochen.
+- Bereits gespeicherte Ansagen behalten die alte Aussprache, bis die Aktion `tts.clear_cache` ausgeführt wird.
+
 ## 1.0.6
 
 - Aussprache korrigiert: „Home Assistant“ (auch „Smart Home“), „HomeKit“, „Zigbee“ und „Shelly“.

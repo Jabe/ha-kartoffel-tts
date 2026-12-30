@@ -137,6 +137,19 @@ def test_rollo_is_stressed_on_first_syllable(engine, word):
     ("Zigbee-Netzwerk", "z ɪ k b iː <sp> n ɛ ts v ɛ ʁ k"),
     ("Zigbee2MQTT", "z ɪ k b iː <sp> t uː <sp> ɛ m k uː t eː t eː"),
     ("Shelly", "ʃ ɛ l i"),
+    ("Area", "ɛː ʁ i a"),
+    ("Areas", "ɛː ʁ i a s"),
+    ("Wohnzimmer-Area", "v oː n ts ɪ m ɐ <sp> ɛː ʁ i a"),
+    ("Areal", "a ʁ e aː l"),
+    ("Setup", "s ɛ t a p"),
+    ("Add-ons", "ɛ d ɔ n s"),
+    ("Z-Wave", "z iː w eː f"),
+    ("Z-Wave-Stick", "z iː w eː f <sp> ʃ t ɪ k"),
+    ("Assistenzsystem", "a s ɪ s t ɛ n ts z ʏ s t eː m"),
+    ("Marketplace", "m a ʁ k ə t p l eː s"),
+    ("HACS", "h aː aː ts eː ɛ s"),
+    ("YAML", "j a m ə l"),
+    ("Raspberry Pi 5", "ʁ aː s b ə ʁ i <sp> p iː <sp> f ʏ n f"),
 ])
 def test_smart_home_names(engine, text, expected):
     symbols = engine._frontend.phonemize(prepare(text)).symbols
