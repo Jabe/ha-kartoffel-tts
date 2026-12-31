@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 REPO = "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano/resolve"
-REVISION = "fe5ae11e83c24ca3f5fd30f23a6337f861838108"  # v0.3.3
+REVISION = "4e3b377dc0228210e5d05a4d775f3dd297d9fe18"  # v0.3.4
 
 
 def main(sums, target):

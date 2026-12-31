@@ -1,6 +1,6 @@
 # Kartoffel TTS
 
-Lokale deutsche Sprachausgabe mit [Kartoffel-TinyVoca-Nano](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano) (v0.3.3) über das Wyoming-Protokoll. Läuft nur auf der CPU, auf `amd64` und `aarch64`, und braucht nach der Installation kein Internet.
+Lokale deutsche Sprachausgabe mit [Kartoffel-TinyVoca-Nano](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano) (v0.3.4) über das Wyoming-Protokoll. Läuft nur auf der CPU, auf `amd64` und `aarch64`, und braucht nach der Installation kein Internet.
 
 ## Einrichten
 
@@ -43,7 +43,7 @@ Ohne diese Angaben gelten die Werte aus der Add-on-Konfiguration.
 
 ## Geschwindigkeit
 
-Gemessen auf einem Raspberry Pi 5 (8 GB, offizielles Gehäuse, einige leichte Add-ons nebenher) mit Version 1.0.6, Stimme `m10` und zehn Ansagen aus dem Alltag:
+Gemessen auf einem Raspberry Pi 5 (8 GB, offizielles Gehäuse, einige leichte Add-ons nebenher) mit Version 1.0.6 (Modell v0.3.3), Stimme `m10` und zehn Ansagen aus dem Alltag:
 
 | | Rechenzeit | Tempo gegenüber Echtzeit |
 |---|---|---|

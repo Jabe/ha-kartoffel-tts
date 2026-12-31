@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8
+
+- Neue Modellversion v0.3.4: deutlichere Emotionen, Stimmen laut Modellautor näher an den Referenzaufnahmen.
+- Derselbe Satz klingt jetzt bei jeder neuen Berechnung leicht anders betont.
+- Bereits gespeicherte Ansagen behalten den alten Klang, bis die Aktion `tts.clear_cache` ausgeführt wird.
+
 ## 1.0.7
 
 - Aussprache vieler Begriffe aus Home Assistant korrigiert, zum Beispiel „Area“, „Device“, „Entity“, „State“, „Setup“, „Restart“, „Add-ons“, „Plugin“, „Marketplace“ und „Wake Word“.
