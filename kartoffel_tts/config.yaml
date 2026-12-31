@@ -1,9 +1,10 @@
 ---
-version: 1.0.8
+version: 1.0.9
 slug: kartoffel_tts
 name: Kartoffel TTS
 description: Lokale deutsche Sprachausgabe mit Kartoffel-TinyVoca-Nano
 url: https://github.com/Jabe/ha-kartoffel-tts
+image: ghcr.io/jabe/ha-kartoffel-tts
 arch:
   - amd64
   - aarch64

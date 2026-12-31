@@ -19,6 +19,7 @@ RUN \
 
 ENV ORT_DISABLE_TELEMETRY=1 PYTHONUNBUFFERED=1
 
+COPY NOTICE ./
 COPY wyoming_kartoffel ./wyoming_kartoffel
 COPY rootfs /
 
@@ -30,4 +31,6 @@ HEALTHCHECK --start-period=2m --interval=60s --timeout=15s --retries=3 \
 
 LABEL \
     org.opencontainers.image.title="Home Assistant Add-on: Kartoffel TTS" \
+    org.opencontainers.image.source="https://github.com/Jabe/ha-kartoffel-tts" \
+    org.opencontainers.image.licenses="Apache-2.0 AND CC-BY-4.0" \
     org.opencontainers.image.description="Deutsche Sprachausgabe mit Kartoffel-TinyVoca-Nano"

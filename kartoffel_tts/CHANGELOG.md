@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9
+
+- Home Assistant lädt jetzt ein fertiges Image von ghcr.io, statt es selbst zu bauen. Das Update zeigt dadurch einen Fortschritt an und braucht nur noch diese eine Quelle.
+
 ## 1.0.8
 
 - Neue Modellversion v0.3.4: deutlichere Emotionen, Stimmen laut Modellautor näher an den Referenzaufnahmen.

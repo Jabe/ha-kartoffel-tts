@@ -1,0 +1,15 @@
+Kartoffel TTS für Home Assistant
+https://github.com/Jabe/ha-kartoffel-tts
+Lizenz: Apache-2.0
+
+Dieses Image enthält unverändert:
+
+- Modell und Stimmen Kartoffel-TinyVoca-Nano v0.3.4 von Sebastian Bodza,
+  Lizenz CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+  https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano
+- die dort mitgelieferte Aussprache-Komponente dizione, laut Modellseite
+  Apache-2.0
+
+Die s6-Skripte lehnen sich an home-assistant/app-piper an (Apache-2.0).
+
+Text der Apache-Lizenz 2.0 im Image: /usr/share/common-licenses/Apache-2.0

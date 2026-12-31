@@ -8,7 +8,7 @@ Add-on für deutsche Sprachausgabe mit Kartoffel-TinyVoca-Nano über Wyoming. Be
 
 Oder von Hand: Im Add-on-Store im Menü oben rechts **Repositories** öffnen und `https://github.com/Jabe/ha-kartoffel-tts` eintragen. Danach **Kartoffel TTS** installieren und starten.
 
-Home Assistant baut das Image bei der Installation selbst (`amd64` und `aarch64`) und braucht dafür Internet. Danach läuft alles lokal.
+Home Assistant lädt bei der Installation ein fertiges Image (`amd64` oder `aarch64`) von ghcr.io. Danach läuft alles lokal.
 
 ## Tests
 
@@ -20,7 +20,13 @@ pip install -r requirements.txt pytest
 KARTOFFEL_MODEL_DIR=/pfad/zum/modell PYTHONPATH=. python -m pytest tests
 ```
 
+## Neue Version veröffentlichen
+
+1. Version in `kartoffel_tts/config.yaml` und `kartoffel_tts/wyoming_kartoffel/__init__.py` anheben, Changelog ergänzen, committen.
+2. Nur den Tag pushen: `git tag v1.2.3 && git push origin v1.2.3`. GitHub Actions baut, testet und veröffentlicht die Images.
+3. Erst wenn der Lauf grün ist: `git push origin main`. Vorher würde Home Assistant ein Update anbieten, dessen Image noch fehlt.
+
 ## Herkunft und Lizenzen
 
-- Modell und Stimmen: [Kartoffel-TinyVoca-Nano](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano) von Sebastian Bodza, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Das Modell liegt nicht in diesem Repository, sondern wird beim Bauen geladen.
+- Modell und Stimmen: [Kartoffel-TinyVoca-Nano](https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-Nano) von Sebastian Bodza, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Das Modell liegt nicht in diesem Repository, sondern wird beim Bauen geladen und ist im fertigen Image enthalten ([NOTICE](kartoffel_tts/NOTICE)).
 - Die s6-Skripte lehnen sich an [home-assistant/app-piper](https://github.com/home-assistant/app-piper) an (Apache-2.0); `finish` ist von dort übernommen.
