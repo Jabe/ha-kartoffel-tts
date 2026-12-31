@@ -1,0 +1,88 @@
+name: Release
+
+# Ein Tag wie v1.0.9 baut die Images. Erst wenn sie veröffentlicht sind, main
+# pushen: Home Assistant bietet ein Update an, sobald die Version dort steht.
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+env:
+  IMAGE: ghcr.io/jabe/ha-kartoffel-tts
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-26.04
+          - arch: aarch64
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Version prüfen
+        run: |
+          version=$(sed -n 's/^version: //p' kartoffel_tts/config.yaml)
+          if [[ "v$version" != "$GITHUB_REF_NAME" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME passt nicht zu Version $version in config.yaml"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Image bauen
+        run: |
+          docker build \
+            --label "io.hass.type=addon" \
+            --label "io.hass.version=$VERSION" \
+            --label "io.hass.arch=$ARCH" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:$VERSION-$ARCH" \
+            kartoffel_tts
+
+      - name: Tests im Image
+        run: |
+          docker run --rm --entrypoint /bin/bash \
+            --volume "$PWD/kartoffel_tts/tests:/tests:ro" \
+            --env KARTOFFEL_MODEL_DIR=/opt/kartoffel/model \
+            --env PYTHONPATH=/opt/kartoffel \
+            "$IMAGE:$VERSION-$ARCH" \
+            -c '/opt/venv/bin/pip install -q pytest==9.2.0 && /opt/venv/bin/python -m pytest -q -p no:cacheprovider /tests'
+
+      - name: Image veröffentlichen
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$VERSION-$ARCH"
+
+  manifest:
+    name: Gemeinsames Image
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    steps:
+      - name: Beide Architekturen zusammenfassen
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          echo "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create --tag "$IMAGE:$version" \
+            "$IMAGE:$version-amd64" "$IMAGE:$version-aarch64"
+          docker buildx imagetools inspect "$IMAGE:$version"
