@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Neues Grundimage von Home Assistant (Debian, 2026.12.0).
+
 ## 1.0.9
 
 - Home Assistant lädt jetzt ein fertiges Image von ghcr.io, statt es selbst zu bauen. Das Update zeigt dadurch einen Fortschritt an und braucht nur noch diese eine Quelle.
