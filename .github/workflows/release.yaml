@@ -1,8 +1,10 @@
-name: Release
+name: Image
 
 # Ein Tag wie v1.0.9 baut die Images. Erst wenn sie veröffentlicht sind, main
 # pushen: Home Assistant bietet ein Update an, sobald die Version dort steht.
+# Ein Pull Request baut und testet nur, veröffentlicht wird dabei nichts.
 on:
+  pull_request:
   push:
     tags: ["v*"]
 
@@ -15,6 +17,7 @@ jobs:
   build:
     name: Build ${{ matrix.arch }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - arch: amd64
@@ -36,7 +39,7 @@ jobs:
       - name: Version prüfen
         run: |
           version=$(sed -n 's/^version: //p' kartoffel_tts/config.yaml)
-          if [[ "v$version" != "$GITHUB_REF_NAME" ]]; then
+          if [[ "$GITHUB_REF_TYPE" == tag && "v$version" != "$GITHUB_REF_NAME" ]]; then
             echo "::error::Tag $GITHUB_REF_NAME passt nicht zu Version $version in config.yaml"
             exit 1
           fi
@@ -63,6 +66,7 @@ jobs:
             -c '/opt/venv/bin/pip install -q pytest==9.2.0 && /opt/venv/bin/python -m pytest -q -p no:cacheprovider /tests'
 
       - name: Image veröffentlichen
+        if: github.event_name == 'push'
         env:
           GHCR_TOKEN: ${{ github.token }}
         run: |
@@ -72,6 +76,7 @@ jobs:
   manifest:
     name: Gemeinsames Image
     needs: build
+    if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
